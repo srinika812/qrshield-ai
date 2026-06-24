@@ -34,6 +34,8 @@ except ImportError:  # pragma: no cover - app still runs; export route reports t
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "instance" / "qrshield.sqlite3"
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg"}
+HAS_NESTED_TEMPLATES = (BASE_DIR / "templates").exists()
+HAS_NESTED_STATIC = (BASE_DIR / "static").exists()
 
 SHORTENERS = {"bit.ly", "tinyurl.com", "t.co", "cutt.ly", "rb.gy", "shorturl.at"}
 SUSPICIOUS_KEYWORDS = {
@@ -55,9 +57,18 @@ SUSPICIOUS_KEYWORDS = {
 
 
 def create_app() -> Flask:
-    app = Flask(__name__)
+    app = Flask(
+        __name__,
+        template_folder="templates" if HAS_NESTED_TEMPLATES else ".",
+        static_folder="static" if HAS_NESTED_STATIC else ".",
+        static_url_path="/static",
+    )
     app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
     init_db()
+
+    @app.context_processor
+    def inject_asset_paths():
+        return {"nested_static": HAS_NESTED_STATIC}
 
     @app.get("/")
     def home():
@@ -410,3 +421,4 @@ app = create_app()
 
 if __name__ == "__main__":
     app.run(debug=True)
+
