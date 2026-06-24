@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}AI-Powered QR Quishing Detection System{% endblock %}
+{% block content %}
+<section class="hero section">
+  <div class="hero-copy reveal">
+    <div class="eyebrow">Realtime QR threat intelligence</div>
+    <h1>AI-Powered QR Quishing Detection System</h1>
+    <p class="hero-subtitle">Decode QR codes, inspect risky links, score quishing signals, and store every scan in a polished security command center.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary magnetic" href="{{ url_for('scan') }}">Start Scanning</a>
+      <a class="btn btn-secondary magnetic" href="{{ url_for('about') }}">Learn More</a>
+    </div>
+  </div>
+  <div class="hologram-wrap reveal" data-tilt>
+    <div class="hologram">
+      <div class="qr-grid" aria-hidden="true">
+        {% for _ in range(49) %}<span></span>{% endfor %}
+      </div>
+      <div class="scan-beam"></div>
+      <div class="holo-ring ring-a"></div>
+      <div class="holo-ring ring-b"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading reveal">
+    <span class="eyebrow">Security workflow</span>
+    <h2>From QR decode to risk decision in seconds.</h2>
+  </div>
+  <div class="feature-grid">
+    <article class="glass-card reveal" data-tilt>
+      <span class="icon-gradient">01</span>
+      <h3>Scan</h3>
+      <p>Use webcam capture or upload an image for OpenCV QR decoding.</p>
+    </article>
+    <article class="glass-card reveal" data-tilt>
+      <span class="icon-gradient">02</span>
+      <h3>Analyze</h3>
+      <p>Evaluate HTTPS, IP links, shorteners, suspicious terms, length, and subdomains.</p>
+    </article>
+    <article class="glass-card reveal" data-tilt>
+      <span class="icon-gradient">03</span>
+      <h3>Report</h3>
+      <p>Review verdicts, reasons, risk scores, and export history as CSV or PDF.</p>
+    </article>
+  </div>
+</section>
+{% endblock %}

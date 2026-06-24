@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | QRShield AI{% endblock %}
+{% block content %}
+<section class="page-hero section reveal">
+  <span class="eyebrow">Mission control</span>
+  <h1>Cybersecurity dashboard</h1>
+  <p>Scan, analyze, review, and export QR risk intelligence from one immersive workspace.</p>
+</section>
+
+<section class="section stats-grid">
+  <article class="stat-card reveal"><span>Total Scans</span><strong>{{ stats.total }}</strong></article>
+  <article class="stat-card reveal safe"><span>Safe QR Codes</span><strong>{{ stats.safe }}</strong></article>
+  <article class="stat-card reveal danger"><span>Suspicious QR Codes</span><strong>{{ stats.suspicious }}</strong></article>
+  <article class="stat-card reveal"><span>Average Risk Score</span><strong>{{ stats.average }}</strong></article>
+</section>
+
+<section class="section dashboard-layout">
+  <div class="feature-grid dashboard-cards">
+    {% set cards = [
+      ("Live QR Scanner", "Webcam QR capture with real-time OpenCV decoding.", "Scan QR", url_for('scan')),
+      ("Upload QR Image", "Decode PNG, JPG, and JPEG files with backend validation.", "Upload", url_for('scan')),
+      ("AI Detection", "Heuristic quishing checks structured for future ML replacement.", "Analyze", url_for('scan')),
+      ("Scan History", "Search, filter, sort, delete, and export security records.", "History", url_for('history')),
+      ("Statistics", "Track safe scans, suspicious scans, and average risk.", "Metrics", url_for('dashboard')),
+      ("About Project", "View objectives, technologies, and future scope.", "About", url_for('about')),
+    ] %}
+    {% for title, text, icon, href in cards %}
+    <a class="glass-card feature-card reveal" href="{{ href }}" data-tilt>
+      <span class="icon-gradient">{{ icon }}</span>
+      <h3>{{ title }}</h3>
+      <p>{{ text }}</p>
+    </a>
+    {% endfor %}
+  </div>
+  <aside class="activity-panel glass-card reveal">
+    <h2>Recent activity</h2>
+    {% if recent %}
+      {% for item in recent %}
+      <a class="activity-row" href="{{ url_for('results', scan_id=item.id) }}">
+        <span class="status-dot {{ item.threat_level|lower }}"></span>
+        <span>{{ item.verdict }} · {{ item.risk_score }}</span>
+        <small>{{ item.date }} {{ item.time }}</small>
+      </a>
+      {% endfor %}
+    {% else %}
+      <p class="muted">No scans yet. Start with the scanner to populate this panel.</p>
+    {% endif %}
+  </aside>
+</section>
+{% endblock %}

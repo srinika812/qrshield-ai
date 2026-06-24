@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Settings | QRShield AI{% endblock %}
+{% block content %}
+<section class="page-hero section reveal">
+  <span class="eyebrow">Control center</span>
+  <h1>Settings</h1>
+  <p>Adjust interface preferences and prepare the app for production security controls.</p>
+</section>
+
+<section class="section settings-grid">
+  <article class="glass-card reveal">
+    <h2>Appearance</h2>
+    <p>Switch between immersive dark mode and clean light mode.</p>
+    <button class="btn btn-primary" type="button" data-theme-toggle>Toggle theme</button>
+  </article>
+  <article class="glass-card reveal">
+    <h2>Scanner Behavior</h2>
+    <p>Camera scans stop automatically after the first QR detection to prevent duplicate records.</p>
+  </article>
+  <article class="glass-card reveal">
+    <h2>Detection Engine</h2>
+    <p>The current risk engine is modular and can be replaced by a trained model without changing frontend pages.</p>
+  </article>
+</section>
+{% endblock %}

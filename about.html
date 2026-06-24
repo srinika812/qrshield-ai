@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}About | QRShield AI{% endblock %}
+{% block content %}
+<section class="page-hero section reveal">
+  <span class="eyebrow">Project profile</span>
+  <h1>Built to expose QR quishing risk before users click.</h1>
+  <p>QRShield AI combines OpenCV decoding, heuristic security analysis, scan history, and exportable reporting in a premium Flask application.</p>
+</section>
+
+<section class="section about-grid">
+  <article class="glass-card reveal">
+    <h2>Description</h2>
+    <p>The system decodes QR codes from camera or image uploads, extracts URLs, evaluates suspicious properties, and records every scan for review.</p>
+  </article>
+  <article class="glass-card reveal">
+    <h2>Objectives</h2>
+    <ul class="reason-list">
+      <li>Detect whether a QR code points to a risky web destination.</li>
+      <li>Explain risk using transparent security signals.</li>
+      <li>Provide clean reporting for audits and demonstrations.</li>
+    </ul>
+  </article>
+  <article class="glass-card reveal">
+    <h2>Technologies</h2>
+    <p>Python, Flask, SQLite, OpenCV QRCodeDetector, NumPy, ReportLab, HTML, CSS, and JavaScript.</p>
+  </article>
+  <article class="glass-card reveal">
+    <h2>Future Scope</h2>
+    <p>Replace heuristic scoring with a trained ML model, add threat intelligence feeds, user accounts, API access, and organization-level analytics.</p>
+  </article>
+</section>
+{% endblock %}

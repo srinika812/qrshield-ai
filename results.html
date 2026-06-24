@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Scan Result | QRShield AI{% endblock %}
+{% set level = record.threat_level|lower %}
+{% block content %}
+<section class="section result-page">
+  <article class="result-hero glass-card reveal {{ level }}">
+    <div>
+      <span class="eyebrow">Scan analysis</span>
+      <h1>{{ record.verdict }}</h1>
+      <p>{{ record.reasons }}</p>
+    </div>
+    <div class="risk-orbit" style="--score: {{ record.risk_score }}">
+      <svg viewBox="0 0 120 120" aria-label="Risk score {{ record.risk_score }}">
+        <circle cx="60" cy="60" r="52"></circle>
+        <circle cx="60" cy="60" r="52" class="progress"></circle>
+      </svg>
+      <strong>{{ record.risk_score }}</strong>
+      <span>Risk Score</span>
+    </div>
+  </article>
+
+  <div class="details-grid">
+    <article class="glass-card reveal">
+      <h2>Threat Level</h2>
+      <p class="threat-badge {{ level }}">{{ record.threat_level }}</p>
+    </article>
+    <article class="glass-card reveal">
+      <h2>Scan Source</h2>
+      <p>{{ record.source }}</p>
+    </article>
+    <article class="glass-card reveal">
+      <h2>Scan Time</h2>
+      <p>{{ record.date }} · {{ record.time }}</p>
+    </article>
+  </div>
+
+  <article class="glass-card reveal content-card">
+    <h2>QR Content</h2>
+    <pre>{{ record.qr_content }}</pre>
+    {% if record.url %}
+    <h2>URL</h2>
+    <pre>{{ record.url }}</pre>
+    {% endif %}
+    <h2>Reasons</h2>
+    <ul class="reason-list">
+      {% for reason in record.reasons.split('; ') %}
+      <li>{{ reason }}</li>
+      {% endfor %}
+    </ul>
+  </article>
+</section>
+{% endblock %}

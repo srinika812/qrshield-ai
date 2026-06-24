@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}QRShield AI{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="cursor-orb" aria-hidden="true"></div>
+  <div class="particles" aria-hidden="true"></div>
+
+  <nav class="navbar" id="navbar">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="QRShield AI home">
+      <span class="brand-mark">QS</span>
+      <span>QRShield AI</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" data-nav-toggle>
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" data-nav-links>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('scan') }}">Scan QR</a>
+      <a href="{{ url_for('history') }}">History</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('settings') }}">Settings</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">Light</button>
+    </div>
+  </nav>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="footer-line"></div>
+    <div>
+      <strong>QRShield AI</strong>
+      <p>AI-powered QR quishing detection with real-time decoding, risk scoring, and forensic scan history.</p>
+    </div>
+    <div class="footer-links">
+      <a href="{{ url_for('scan') }}">Scanner</a>
+      <a href="{{ url_for('history') }}">Reports</a>
+      <a href="{{ url_for('about') }}">Project</a>
+    </div>
+  </footer>
+
+  <div class="toast-zone" data-toast-zone aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

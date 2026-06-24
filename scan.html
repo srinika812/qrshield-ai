@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Scan QR | QRShield AI{% endblock %}
+{% block content %}
+<section class="page-hero section reveal">
+  <span class="eyebrow">Scanner module</span>
+  <h1>Scan QR</h1>
+  <p>Choose a live camera scan or upload a QR image. Detection stops automatically after a QR code is decoded.</p>
+</section>
+
+<section class="section scanner-grid">
+  <article class="scanner-card glass-card reveal">
+    <div class="card-heading">
+      <span class="icon-gradient">Camera</span>
+      <div>
+        <h2>Live Camera Scanner</h2>
+        <p>Grant webcam permission and keep the QR code inside the frame.</p>
+      </div>
+    </div>
+    <div class="camera-shell">
+      <video id="camera" autoplay playsinline muted></video>
+      <canvas id="captureCanvas" hidden></canvas>
+      <div class="camera-placeholder" data-camera-placeholder>Camera preview appears here</div>
+      <div class="scan-frame">
+        <span></span><span></span><span></span><span></span>
+        <div class="scan-line"></div>
+      </div>
+      <div class="live-pill"><span></span><b data-camera-status>Idle</b></div>
+    </div>
+    <div class="scanner-actions">
+      <button class="btn btn-primary magnetic" type="button" id="startCamera">Start Camera</button>
+      <button class="btn btn-secondary magnetic" type="button" id="scanAgain" hidden>Scan Again</button>
+    </div>
+  </article>
+
+  <article class="scanner-card glass-card reveal">
+    <div class="card-heading">
+      <span class="icon-gradient">Upload</span>
+      <div>
+        <h2>Upload QR Image</h2>
+        <p>Decode QR codes from PNG, JPG, and JPEG files.</p>
+      </div>
+    </div>
+    <form id="uploadForm" class="upload-zone" enctype="multipart/form-data">
+      <input id="qrImage" name="qr_image" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg">
+      <label for="qrImage">
+        <span class="upload-orb"></span>
+        <strong>Drop or choose a QR image</strong>
+        <small>PNG, JPG, JPEG up to 8 MB</small>
+      </label>
+      <button class="btn btn-primary magnetic" type="submit">Decode Image</button>
+    </form>
+  </article>
+</section>
+
+<section class="section" id="inlineResult" hidden>
+  <article class="result-preview glass-card reveal">
+    <div class="loader-ring" data-loading hidden></div>
+    <span class="eyebrow">Decoded result</span>
+    <h2 data-result-verdict>Waiting for scan</h2>
+    <div class="result-meta">
+      <span>Risk <b data-result-score>0</b></span>
+      <span>Threat <b data-result-threat>Low</b></span>
+      <span>Source <b data-result-source>Camera</b></span>
+    </div>
+    <p data-result-content></p>
+    <a class="btn btn-secondary magnetic" data-result-link href="#">Open full analysis</a>
+  </article>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+{% endblock %}
